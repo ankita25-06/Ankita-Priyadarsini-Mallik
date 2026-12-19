@@ -187,3 +187,18 @@
     animation: none !important;
   }
 }
+
+
+@keyframes letter-bob {
+  0%, 100% { transform: translateY(0) rotate(var(--r)); }
+  50%      { transform: translateY(-12px) rotate(calc(var(--r) + 3deg)); }
+}
+
+.hero-letter {
+  transform: rotate(var(--r));
+  animation: letter-bob 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-letter { animation: none; }
+}

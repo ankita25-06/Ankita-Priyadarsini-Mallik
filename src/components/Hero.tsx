@@ -1,37 +1,40 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import { PORTFOLIO_PROFILE } from '../data/portfolioData';
 
-// size (em of group), drop (em from top), rotate (deg)
+// s = size (em of group), t = drop from top (em), r = tilt (deg), m = gap before letter (em)
 const LEFT_LETTERS = [
-  { c: 'P', s: 1.25, t: 0, r: -4 },
-  { c: 'o', s: 0.75, t: 1.0, r: 6 },
-  { c: 'r', s: 0.95, t: 0.38, r: -7 },
-  { c: 't', s: 1.35, t: 0.06, r: 3 },
+  { c: 'P', s: 1.25, t: 0, r: -4, m: 0 },
+  { c: 'o', s: 0.75, t: 0.95, r: 6, m: -0.28 },
+  { c: 'r', s: 0.95, t: 0.4, r: -7, m: 0.06 },
+  { c: 't', s: 1.35, t: 0.05, r: 3, m: 0.06 },
 ];
 const RIGHT_LETTERS = [
-  { c: 'f', s: 1.1, t: 0, r: 8 },
-  { c: 'o', s: 0.75, t: 1.05, r: -6 },
-  { c: 'l', s: 1.1, t: 0.35, r: -8 },
-  { c: 'i', s: 1.0, t: 0.1, r: 6 },
-  { c: 'o', s: 0.75, t: 0.95, r: 10 },
+  { c: 'f', s: 1.1, t: 0, r: 8, m: 0 },
+  { c: 'o', s: 0.75, t: 1.0, r: -6, m: -0.12 },
+  { c: 'l', s: 1.1, t: 0.3, r: -8, m: 0.1 },
+  { c: 'i', s: 1.0, t: 0.1, r: 6, m: 0.12 },
+  { c: 'o', s: 0.75, t: 0.9, r: 10, m: 0.04 },
 ];
 
-function Letters({ items }: { items: typeof LEFT_LETTERS }) {
+function Letters({ items, offset = 0 }: { items: typeof LEFT_LETTERS; offset?: number }) {
   return (
     <>
       {items.map((l, i) => (
         <span
           key={i}
-          className="inline-block"
-          style={{
-            fontSize: `${l.s}em`,
-            lineHeight: 0.8,
-            position: 'relative',
-            top: `${l.t}em`,
-            transform: `rotate(${l.r}deg)`,
-            marginLeft: i ? '-0.05em' : 0,
-          }}
+          className="hero-letter inline-block"
+          style={
+            {
+              fontSize: `${l.s}em`,
+              lineHeight: 0.8,
+              position: 'relative',
+              top: `${l.t}em`,
+              marginLeft: `${l.m}em`,
+              '--r': `${l.r}deg`,
+              animationDelay: `${(offset + i) * 0.22}s`,
+            } as CSSProperties
+          }
         >
           {l.c}
         </span>
@@ -208,17 +211,17 @@ export function Hero() {
             {/* "Portfolio" lettering: two tight clusters either side of the portrait */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10">
               <div
-                className="absolute left-[3%] top-[8%] flex items-start font-poster font-black tracking-tighter text-[#F5D5E0]"
-                style={{ fontSize: 'clamp(5rem, 17cqw, 12.5rem)' }}
+                className="absolute left-[3%] top-[8%] flex items-start font-poster font-black tracking-normal text-[#F5D5E0]"
+                style={{ fontSize: 'clamp(5rem, 17.5cqw, 12.5rem)' }}
               >
                 <Letters items={LEFT_LETTERS} />
               </div>
 
               <div
-                className="absolute right-[3%] top-[8%] flex items-start font-poster font-black tracking-tighter text-[#F5D5E0]"
-                style={{ fontSize: 'clamp(5rem, 17cqw, 12.5rem)' }}
+                className="absolute right-[3%] top-[8%] flex items-start font-poster font-black tracking-normal text-[#F5D5E0]"
+                style={{ fontSize: 'clamp(5rem, 17.5cqw, 12.5rem)' }}
               >
-                <Letters items={RIGHT_LETTERS} />
+                <Letters items={RIGHT_LETTERS} offset={4} />
               </div>
 
               {/* Name, under the left cluster */}
