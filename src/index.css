@@ -2,7 +2,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-poster: "Archivo Black", sans-serif;
+  --font-poster: "Poppins", sans-serif;
   --font-display: "Bricolage Grotesque", sans-serif;
   --font-serif: "Cormorant Garamond", serif;
   --font-sans: "Plus Jakarta Sans", sans-serif;

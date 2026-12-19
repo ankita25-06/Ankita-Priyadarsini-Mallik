@@ -169,34 +169,53 @@ export function Hero() {
             </h1>
 
             <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-10 font-poster font-normal leading-none text-[#F5D5E0]"
-            >
-              {/* P */}
-              <span
-                className="absolute left-[4%] top-[18%] origin-center -rotate-[7deg] tracking-tighter"
-                style={{ fontSize: 'clamp(6rem, 15.8cqw, 11.4rem)' }}
-              >
-                P
-              </span>
+  aria-hidden="true"
+  className="pointer-events-none absolute inset-0 z-10 font-poster font-black leading-none text-[#F5D5E0]"
+>
+  {/* P */}
+  <span className="absolute left-[3%] top-[6%] -rotate-[4deg] tracking-tighter"
+        style={{ fontSize: 'clamp(7rem, 19cqw, 13.5rem)' }}>P</span>
 
-              {/* o (tucked below P) */}
-              <span
-                className="absolute left-[13%] top-[39%] origin-center rotate-[7deg] tracking-tighter"
-                style={{ fontSize: 'clamp(4.4rem, 11.4cqw, 8.1rem)' }}
-              >
-                o
-              </span>
+  {/* o – small, tucked under the P bowl */}
+  <span className="absolute left-[16%] top-[41%] rotate-[6deg] tracking-tighter"
+        style={{ fontSize: 'clamp(4.5rem, 11.5cqw, 8.2rem)' }}>o</span>
 
-              {/* Name nestled cleanly under P / o on left side */}
-              <span
-                className="absolute left-[4.5%] top-[61%] z-20 font-sans font-semibold tracking-[0.13em] uppercase text-[#C9B3DC] leading-snug"
-                style={{ fontSize: 'clamp(0.62rem, 0.96cqw, 0.8rem)' }}
-              >
-                Ankita Priyadarsini
-                <br />
-                Mallik
-              </span>
+  {/* r */}
+  <span className="absolute left-[25.5%] top-[17%] -rotate-[7deg] tracking-tighter"
+        style={{ fontSize: 'clamp(5.5rem, 14.5cqw, 10.3rem)' }}>r</span>
+
+  {/* t – tallest letter */}
+  <span className="absolute left-[36.5%] -top-[3%] rotate-[3deg] tracking-tighter"
+        style={{ fontSize: 'clamp(8rem, 21cqw, 15rem)' }}>t</span>
+
+  {/* f */}
+  <span className="absolute left-[60%] top-[9%] rotate-[9deg] tracking-tighter"
+        style={{ fontSize: 'clamp(6rem, 16cqw, 11.4rem)' }}>f</span>
+
+  {/* o */}
+  <span className="absolute left-[64%] top-[38%] -rotate-[6deg] tracking-tighter"
+        style={{ fontSize: 'clamp(4.5rem, 11.5cqw, 8.2rem)' }}>o</span>
+
+  {/* l */}
+  <span className="absolute left-[74%] top-[20%] -rotate-[9deg] tracking-tighter"
+        style={{ fontSize: 'clamp(6rem, 16cqw, 11.4rem)' }}>l</span>
+
+  {/* i */}
+  <span className="absolute left-[82.5%] top-[14%] rotate-[6deg] tracking-tighter"
+        style={{ fontSize: 'clamp(5.5rem, 14.5cqw, 10.3rem)' }}>i</span>
+
+  {/* o */}
+  <span className="absolute left-[87%] top-[36%] rotate-[12deg] tracking-tighter"
+        style={{ fontSize: 'clamp(4.5rem, 11.5cqw, 8.2rem)' }}>o</span>
+
+  {/* Name, under the P / o */}
+  <span
+    className="absolute left-[4.5%] top-[66%] z-20 font-sans font-semibold tracking-[0.13em] uppercase text-[#C9B3DC] leading-snug"
+    style={{ fontSize: 'clamp(0.62rem, 0.96cqw, 0.8rem)' }}
+  >
+    Ankita Priyadarsini<br />Mallik
+  </span>
+
 
               {/* R */}
               <span
