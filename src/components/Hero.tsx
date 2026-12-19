@@ -147,130 +147,111 @@ export function Hero() {
 
       {/* ================================================================
           DESKTOP EDITORIAL POSTER HERO (md and up)
-          Playful tilted "PORTfolio" display lettering in chunky poster
-          font matching the reference, with enlarged portrait cutout.
+          "Portfolio" display lettering in Poppins Black, matching the
+          reference, with the portrait cutout in front.
          ================================================================ */}
       <div className="relative z-10 hidden md:block mx-auto max-w-6xl px-8">
         <div className="relative mx-auto w-full max-w-[1080px] @container">
-          {/* Playful poster canvas */}
+          {/* Poster canvas */}
           <div className="relative aspect-[1080/560] w-full select-none">
-            {/* Year Stamp ’26 */}
+            {/* Year Stamp */}
             <div
-              className="absolute right-[13%] top-[8%] z-10 font-poster font-normal tracking-tight text-[#F5D5E0]/85 leading-none"
+              className="absolute right-[13%] top-[8%] z-10 font-poster font-extrabold tracking-tight text-[#F5D5E0]/85 leading-none"
               style={{ fontSize: 'clamp(1.6rem, 3.8cqw, 2.7rem)' }}
               aria-hidden="true"
             >
               {PORTFOLIO_PROFILE.heroStamp}
             </div>
 
-            {/* Expressive Staggered "PORTfolio" Typography (behind larger portrait) */}
             <h1 className="sr-only">
               {PORTFOLIO_PROFILE.displayFull} Portfolio {PORTFOLIO_PROFILE.heroStamp}
             </h1>
 
+            {/* "Portfolio" lettering (behind the portrait) */}
             <div
-  aria-hidden="true"
-  className="pointer-events-none absolute inset-0 z-10 font-poster font-black leading-none text-[#F5D5E0]"
->
-  {/* P */}
-  <span className="absolute left-[3%] top-[6%] -rotate-[4deg] tracking-tighter"
-        style={{ fontSize: 'clamp(7rem, 19cqw, 13.5rem)' }}>P</span>
-
-  {/* o – small, tucked under the P bowl */}
-  <span className="absolute left-[16%] top-[41%] rotate-[6deg] tracking-tighter"
-        style={{ fontSize: 'clamp(4.5rem, 11.5cqw, 8.2rem)' }}>o</span>
-
-  {/* r */}
-  <span className="absolute left-[25.5%] top-[17%] -rotate-[7deg] tracking-tighter"
-        style={{ fontSize: 'clamp(5.5rem, 14.5cqw, 10.3rem)' }}>r</span>
-
-  {/* t – tallest letter */}
-  <span className="absolute left-[36.5%] -top-[3%] rotate-[3deg] tracking-tighter"
-        style={{ fontSize: 'clamp(8rem, 21cqw, 15rem)' }}>t</span>
-
-  {/* f */}
-  <span className="absolute left-[60%] top-[9%] rotate-[9deg] tracking-tighter"
-        style={{ fontSize: 'clamp(6rem, 16cqw, 11.4rem)' }}>f</span>
-
-  {/* o */}
-  <span className="absolute left-[64%] top-[38%] -rotate-[6deg] tracking-tighter"
-        style={{ fontSize: 'clamp(4.5rem, 11.5cqw, 8.2rem)' }}>o</span>
-
-  {/* l */}
-  <span className="absolute left-[74%] top-[20%] -rotate-[9deg] tracking-tighter"
-        style={{ fontSize: 'clamp(6rem, 16cqw, 11.4rem)' }}>l</span>
-
-  {/* i */}
-  <span className="absolute left-[82.5%] top-[14%] rotate-[6deg] tracking-tighter"
-        style={{ fontSize: 'clamp(5.5rem, 14.5cqw, 10.3rem)' }}>i</span>
-
-  {/* o */}
-  <span className="absolute left-[87%] top-[36%] rotate-[12deg] tracking-tighter"
-        style={{ fontSize: 'clamp(4.5rem, 11.5cqw, 8.2rem)' }}>o</span>
-
-  {/* Name, under the P / o */}
-  <span
-    className="absolute left-[4.5%] top-[66%] z-20 font-sans font-semibold tracking-[0.13em] uppercase text-[#C9B3DC] leading-snug"
-    style={{ fontSize: 'clamp(0.62rem, 0.96cqw, 0.8rem)' }}
-  >
-    Ankita Priyadarsini<br />Mallik
-  </span>
-
-
-              {/* R */}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-10 font-poster font-black leading-none text-[#F5D5E0]"
+            >
+              {/* P */}
               <span
-                className="absolute left-[20.5%] top-[12.5%] origin-center rotate-[11deg] tracking-tighter"
-                style={{ fontSize: 'clamp(5.6rem, 14.5cqw, 10.4rem)' }}
+                className="absolute left-[3%] top-[6%] -rotate-[4deg] tracking-tighter"
+                style={{ fontSize: 'clamp(7rem, 19cqw, 13.5rem)' }}
               >
-                R
+                P
               </span>
 
-              {/* Tall central t */}
+              {/* o – small, tucked under the P bowl */}
               <span
-                className="absolute left-[37%] top-[0%] origin-center -rotate-[3deg] tracking-tighter"
-                style={{ fontSize: 'clamp(7.5rem, 19.5cqw, 14rem)' }}
+                className="absolute left-[16%] top-[41%] rotate-[6deg] tracking-tighter"
+                style={{ fontSize: 'clamp(4.5rem, 11.5cqw, 8.2rem)' }}
+              >
+                o
+              </span>
+
+              {/* r */}
+              <span
+                className="absolute left-[25.5%] top-[17%] -rotate-[7deg] tracking-tighter"
+                style={{ fontSize: 'clamp(5.5rem, 14.5cqw, 10.3rem)' }}
+              >
+                r
+              </span>
+
+              {/* t – tallest letter */}
+              <span
+                className="absolute left-[36.5%] -top-[3%] rotate-[3deg] tracking-tighter"
+                style={{ fontSize: 'clamp(8rem, 21cqw, 15rem)' }}
               >
                 t
               </span>
 
-              {/* Playful f */}
+              {/* f */}
               <span
-                className="absolute left-[57.5%] top-[12%] origin-center rotate-[14deg] tracking-tighter"
-                style={{ fontSize: 'clamp(5.5rem, 14.2cqw, 10rem)' }}
+                className="absolute left-[60%] top-[9%] rotate-[9deg] tracking-tighter"
+                style={{ fontSize: 'clamp(6rem, 16cqw, 11.4rem)' }}
               >
                 f
               </span>
 
-              {/* Center-right o */}
+              {/* o */}
               <span
-                className="absolute left-[61.5%] top-[34%] origin-center -rotate-[6deg] tracking-tighter"
-                style={{ fontSize: 'clamp(4.4rem, 11.6cqw, 8.3rem)' }}
+                className="absolute left-[64%] top-[38%] -rotate-[6deg] tracking-tighter"
+                style={{ fontSize: 'clamp(4.5rem, 11.5cqw, 8.2rem)' }}
               >
                 o
               </span>
 
-              {/* L */}
+              {/* l */}
               <span
-                className="absolute left-[71.5%] top-[23%] origin-center -rotate-[9deg] tracking-tighter"
-                style={{ fontSize: 'clamp(5rem, 13.2cqw, 9.4rem)' }}
+                className="absolute left-[74%] top-[20%] -rotate-[9deg] tracking-tighter"
+                style={{ fontSize: 'clamp(6rem, 16cqw, 11.4rem)' }}
               >
-                L
+                l
               </span>
 
               {/* i */}
               <span
-                className="absolute left-[80%] top-[13.5%] origin-center rotate-[5deg] tracking-tighter"
-                style={{ fontSize: 'clamp(5.5rem, 14cqw, 9.8rem)' }}
+                className="absolute left-[82.5%] top-[14%] rotate-[6deg] tracking-tighter"
+                style={{ fontSize: 'clamp(5.5rem, 14.5cqw, 10.3rem)' }}
               >
                 i
               </span>
 
-              {/* Trailing o */}
+              {/* o */}
               <span
-                className="absolute left-[84%] top-[30%] origin-center rotate-[13deg] tracking-tighter"
-                style={{ fontSize: 'clamp(4.4rem, 11.4cqw, 8.1rem)' }}
+                className="absolute left-[87%] top-[36%] rotate-[12deg] tracking-tighter"
+                style={{ fontSize: 'clamp(4.5rem, 11.5cqw, 8.2rem)' }}
               >
                 o
+              </span>
+
+              {/* Name, under the P / o */}
+              <span
+                className="absolute left-[4.5%] top-[66%] z-20 font-sans font-semibold tracking-[0.13em] uppercase text-[#C9B3DC] leading-snug"
+                style={{ fontSize: 'clamp(0.62rem, 0.96cqw, 0.8rem)' }}
+              >
+                Ankita Priyadarsini
+                <br />
+                Mallik
               </span>
             </div>
 
@@ -282,7 +263,7 @@ export function Hero() {
               className="pointer-events-none absolute left-1/2 bottom-0 z-10 h-[72%] w-[42%] -translate-x-1/2 rounded-t-full bg-gradient-to-t from-[#7B337E]/50 via-[#6667AB]/25 to-transparent"
             />
 
-            {/* LARGER Foreground Cutout Portrait */}
+            {/* Foreground Cutout Portrait */}
             <div
               ref={desktopPortraitRef}
               style={{ willChange: 'transform, opacity' }}
@@ -345,16 +326,14 @@ export function Hero() {
 
       {/* ================================================================
           MOBILE HERO (below md)
-          Dedicated phone-first editorial layout over dark Moon gradient
-          with enlarged portrait framing.
          ================================================================ */}
       <div className="relative z-10 md:hidden mx-auto max-w-md px-5">
         <div className="flex flex-col items-center text-center">
           <div className="flex items-baseline justify-center gap-2">
-            <span className="font-poster text-[2.75rem] font-normal leading-none tracking-tight text-[#F5D5E0]">
-              PORTfolio
+            <span className="font-poster text-[2.75rem] font-black leading-none tracking-tight text-[#F5D5E0]">
+              Portfolio
             </span>
-            <span className="font-poster text-lg font-normal text-[#C9B3DC]">
+            <span className="font-poster text-lg font-extrabold text-[#C9B3DC]">
               {PORTFOLIO_PROFILE.heroStamp}
             </span>
           </div>
@@ -363,7 +342,7 @@ export function Hero() {
             {PORTFOLIO_PROFILE.displayFull}
           </p>
 
-          {/* Enlarged Arched Mobile Portrait Frame */}
+          {/* Arched Mobile Portrait Frame */}
           <div
             ref={mobilePortraitRef}
             style={{ willChange: 'transform, opacity' }}
