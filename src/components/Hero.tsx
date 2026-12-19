@@ -2,6 +2,44 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import { PORTFOLIO_PROFILE } from '../data/portfolioData';
 
+// size (em of group), drop (em from top), rotate (deg)
+const LEFT_LETTERS = [
+  { c: 'P', s: 1.25, t: 0, r: -4 },
+  { c: 'o', s: 0.75, t: 1.0, r: 6 },
+  { c: 'r', s: 0.95, t: 0.38, r: -7 },
+  { c: 't', s: 1.35, t: 0.06, r: 3 },
+];
+const RIGHT_LETTERS = [
+  { c: 'f', s: 1.1, t: 0, r: 8 },
+  { c: 'o', s: 0.75, t: 1.05, r: -6 },
+  { c: 'l', s: 1.1, t: 0.35, r: -8 },
+  { c: 'i', s: 1.0, t: 0.1, r: 6 },
+  { c: 'o', s: 0.75, t: 0.95, r: 10 },
+];
+
+function Letters({ items }: { items: typeof LEFT_LETTERS }) {
+  return (
+    <>
+      {items.map((l, i) => (
+        <span
+          key={i}
+          className="inline-block"
+          style={{
+            fontSize: `${l.s}em`,
+            lineHeight: 0.8,
+            position: 'relative',
+            top: `${l.t}em`,
+            transform: `rotate(${l.r}deg)`,
+            marginLeft: i ? '-0.05em' : 0,
+          }}
+        >
+          {l.c}
+        </span>
+      ))}
+    </>
+  );
+}
+
 export function Hero() {
   const [imageError, setImageError] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
@@ -156,7 +194,7 @@ export function Hero() {
           <div className="relative aspect-[1080/560] w-full select-none">
             {/* Year Stamp */}
             <div
-              className="absolute right-[13%] top-[8%] z-10 font-poster font-extrabold tracking-tight text-[#F5D5E0]/85 leading-none"
+              className="absolute right-[4%] top-[1%] z-10 font-poster font-extrabold tracking-tight text-[#F5D5E0]/85 leading-none"
               style={{ fontSize: 'clamp(1.6rem, 3.8cqw, 2.7rem)' }}
               aria-hidden="true"
             >
@@ -167,86 +205,25 @@ export function Hero() {
               {PORTFOLIO_PROFILE.displayFull} Portfolio {PORTFOLIO_PROFILE.heroStamp}
             </h1>
 
-            {/* "Portfolio" lettering (behind the portrait) */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-10 font-poster font-black leading-none text-[#F5D5E0]"
-            >
-              {/* P */}
-              <span
-                className="absolute left-[3%] top-[6%] -rotate-[4deg] tracking-tighter"
-                style={{ fontSize: 'clamp(7rem, 19cqw, 13.5rem)' }}
+            {/* "Portfolio" lettering: two tight clusters either side of the portrait */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10">
+              <div
+                className="absolute left-[3%] top-[8%] flex items-start font-poster font-black tracking-tighter text-[#F5D5E0]"
+                style={{ fontSize: 'clamp(5rem, 17cqw, 12.5rem)' }}
               >
-                P
-              </span>
+                <Letters items={LEFT_LETTERS} />
+              </div>
 
-              {/* o – small, tucked under the P bowl */}
-              <span
-                className="absolute left-[16%] top-[41%] rotate-[6deg] tracking-tighter"
-                style={{ fontSize: 'clamp(4.5rem, 11.5cqw, 8.2rem)' }}
+              <div
+                className="absolute right-[3%] top-[8%] flex items-start font-poster font-black tracking-tighter text-[#F5D5E0]"
+                style={{ fontSize: 'clamp(5rem, 17cqw, 12.5rem)' }}
               >
-                o
-              </span>
+                <Letters items={RIGHT_LETTERS} />
+              </div>
 
-              {/* r */}
+              {/* Name, under the left cluster */}
               <span
-                className="absolute left-[25.5%] top-[17%] -rotate-[7deg] tracking-tighter"
-                style={{ fontSize: 'clamp(5.5rem, 14.5cqw, 10.3rem)' }}
-              >
-                r
-              </span>
-
-              {/* t – tallest letter */}
-              <span
-                className="absolute left-[36.5%] -top-[3%] rotate-[3deg] tracking-tighter"
-                style={{ fontSize: 'clamp(8rem, 21cqw, 15rem)' }}
-              >
-                t
-              </span>
-
-              {/* f */}
-              <span
-                className="absolute left-[60%] top-[9%] rotate-[9deg] tracking-tighter"
-                style={{ fontSize: 'clamp(6rem, 16cqw, 11.4rem)' }}
-              >
-                f
-              </span>
-
-              {/* o */}
-              <span
-                className="absolute left-[64%] top-[38%] -rotate-[6deg] tracking-tighter"
-                style={{ fontSize: 'clamp(4.5rem, 11.5cqw, 8.2rem)' }}
-              >
-                o
-              </span>
-
-              {/* l */}
-              <span
-                className="absolute left-[74%] top-[20%] -rotate-[9deg] tracking-tighter"
-                style={{ fontSize: 'clamp(6rem, 16cqw, 11.4rem)' }}
-              >
-                l
-              </span>
-
-              {/* i */}
-              <span
-                className="absolute left-[82.5%] top-[14%] rotate-[6deg] tracking-tighter"
-                style={{ fontSize: 'clamp(5.5rem, 14.5cqw, 10.3rem)' }}
-              >
-                i
-              </span>
-
-              {/* o */}
-              <span
-                className="absolute left-[87%] top-[36%] rotate-[12deg] tracking-tighter"
-                style={{ fontSize: 'clamp(4.5rem, 11.5cqw, 8.2rem)' }}
-              >
-                o
-              </span>
-
-              {/* Name, under the P / o */}
-              <span
-                className="absolute left-[4.5%] top-[66%] z-20 font-sans font-semibold tracking-[0.13em] uppercase text-[#C9B3DC] leading-snug"
+                className="absolute left-[4.5%] top-[66%] font-sans font-semibold tracking-[0.13em] uppercase text-[#C9B3DC] leading-snug"
                 style={{ fontSize: 'clamp(0.62rem, 0.96cqw, 0.8rem)' }}
               >
                 Ankita Priyadarsini
