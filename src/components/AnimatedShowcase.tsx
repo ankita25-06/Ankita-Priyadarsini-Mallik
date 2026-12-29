@@ -315,7 +315,7 @@ export function AnimatedShowcase({
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState('');
+  const [sending, setSending] = useState(false);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   // Lock body scroll and listen for ESC when full-screen reader modal is open
@@ -349,17 +349,31 @@ export function AnimatedShowcase({
     }
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) {
       setError('Please fill out your name, email, and message.');
       return;
     }
     setError('');
-    setSubmitted(true);
-    setName('');
-    setEmail('');
-    setMessage('');
+    setSending(true);
+    try {
+      const res = await fetch('https://formspree.io/f/mrpkjylk', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name, email, message }),
+      });
+      if (!res.ok) throw new Error('failed');
+      setSubmitted(true);
+      setName('');
+      setEmail('');
+      setMessage('');
+    } catch {
+      setSubmitted(false);
+      setError('Could not send right now. Please email me directly instead.');
+    } finally {
+      setSending(false);
+    }
   };
 
   // True bidirectional scroll-scrubbed horizontal deck for desktop Animated mode
@@ -857,7 +871,7 @@ export function AnimatedShowcase({
               role="status"
               className="rounded-xl border border-[#D8B6CE] dark:border-[#6667AB] bg-[#F5D5E0]/45 dark:bg-[#420D4B] px-4 py-3 text-sm font-medium text-[#210635] dark:text-[#F5D5E0]"
             >
-              Message noted locally for this preview. Thank you!
+              Thank you for your message! I'll get back to you soon.
             </div>
           )}
           {error && (
@@ -899,9 +913,10 @@ export function AnimatedShowcase({
 
           <button
             type="submit"
-            className="inline-flex h-12 w-full sm:w-fit items-center justify-center gap-2 rounded-full bg-[#420D4B] hover:bg-[#7B337E] dark:bg-[#F5D5E0] dark:hover:bg-white px-7 text-sm font-semibold text-white dark:text-[#210635] transition-colors cursor-pointer"
+            disabled={sending}
+            className="inline-flex h-12 ...
           >
-            <span>Send Message</span>
+            <span>{sending ? 'Sending…' : 'Send Message'}</span>
             <Send className="h-4 w-4" aria-hidden="true" />
           </button>
         </form>
