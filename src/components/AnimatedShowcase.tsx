@@ -915,7 +915,7 @@ export function AnimatedShowcase({
           <button
             type="submit"
             disabled={sending}
-            className="inline-flex h-12 ...
+                        className="inline-flex h-12 w-full sm:w-fit items-center justify-center gap-2 rounded-full bg-[#420D4B] hover:bg-[#7B337E] dark:bg-[#F5D5E0] dark:hover:bg-white px-7 text-sm font-semibold text-white dark:text-[#210635] transition-colors cursor-pointer"
           >
             <span>{sending ? 'Sending…' : 'Send Message'}</span>
             <Send className="h-4 w-4" aria-hidden="true" />
