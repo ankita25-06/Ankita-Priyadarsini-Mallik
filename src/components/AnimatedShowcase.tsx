@@ -314,6 +314,7 @@ export function AnimatedShowcase({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
